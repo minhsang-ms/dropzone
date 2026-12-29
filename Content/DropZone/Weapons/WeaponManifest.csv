@@ -1,0 +1,7 @@
+Weapon,Source file,Role,Recommended ammo,Notes
+AKM,akm.glb,Assault rifle,7.62mm,Automatic rifle pickup
+AWM,awm.glb,Sniper rifle,.300 Magnum,High damage bolt action
+Beryl M762,Beryl m762.glb,Assault rifle,7.62mm,High recoil automatic
+Kar98K,kar_98.glb,Sniper rifle,7.62mm,Bolt action
+M24,m24.glb,Sniper rifle,7.62mm,Bolt action
+M416,m416.glb,Assault rifle,5.56mm,Stable automatic
