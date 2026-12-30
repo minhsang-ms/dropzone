@@ -134,13 +134,13 @@ void AEnemyCharacter::Tick(float DeltaTime)
 			if (Loot->ActorHasTag(TEXT("Loot_Gun")))
 			{
 				bHasLootedWeapon = true;
-				BotAmmo += 60;
+				BotAmmo = FMath::Min(BotAmmo + 60, 240);
 				BotWeaponDamage = 12;
 			}
-			else if (Loot->ActorHasTag(TEXT("Loot_Ammo"))) BotAmmo += 60;
-			else if (Loot->ActorHasTag(TEXT("Loot_Med"))) BotMedKits += 1;
+			else if (Loot->ActorHasTag(TEXT("Loot_Ammo"))) BotAmmo = FMath::Min(BotAmmo + 60, 240);
+			else if (Loot->ActorHasTag(TEXT("Loot_Med"))) BotMedKits = FMath::Min(BotMedKits + 1, 5);
 			else if (Loot->ActorHasTag(TEXT("Loot_Armor"))) { bBotArmor = true; bBotHelmet = true; }
-			else if (Loot->ActorHasTag(TEXT("Loot_Attachment"))) BotAmmo += 30;
+			else if (Loot->ActorHasTag(TEXT("Loot_Attachment"))) BotAttachments = FMath::Min(BotAttachments + 1, 5);
 			Loot->Destroy();
 			break;
 		}

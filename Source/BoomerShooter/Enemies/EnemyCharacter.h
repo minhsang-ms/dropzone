@@ -94,6 +94,7 @@ private:
 	int32 BotWeaponDamage = 5;
 	int32 BotAmmo = 0;
 	int32 BotMedKits = 0;
+	int32 BotAttachments = 0;
 	bool bBotArmor = false;
 	bool bBotHelmet = false;
 	bool bBotBackpack = false;

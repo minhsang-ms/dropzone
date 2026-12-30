@@ -248,6 +248,11 @@ void AWeapon::Fire()
 				}
 				else if (ActorHit->ActorHasTag(TEXT("Vehicle")))
 				{
+					// Apply a physical impact when the vehicle has a physics-enabled root.
+					if (UPrimitiveComponent* VehicleBody = Cast<UPrimitiveComponent>(ActorHit->GetRootComponent()))
+					{
+						VehicleBody->AddImpulseAtLocation((RayEnd - RayOrigin).GetSafeNormal() * 35000.0f, Hit.ImpactPoint);
+					}
 					float& HealthValue = GVehicleHealth.FindOrAdd(ActorHit, 100.0f);
 					HealthValue -= static_cast<float>(BulletDamage);
 					if (GEngine)
@@ -257,8 +262,14 @@ void AWeapon::Fire()
 					}
 					if (HealthValue <= 0.0f)
 					{
+						ActorHit->Tags.AddUnique(TEXT("Vehicle_Destroyed"));
+						if (UPrimitiveComponent* VehicleBody = Cast<UPrimitiveComponent>(ActorHit->GetRootComponent()))
+						{
+							VehicleBody->SetSimulatePhysics(true);
+							VehicleBody->SetCollisionEnabled(ECollisionEnabled::PhysicsOnly);
+						}
 						GVehicleHealth.Remove(ActorHit);
-						ActorHit->Destroy();
+						ActorHit->SetLifeSpan(8.0f);
 					}
 				}
 
