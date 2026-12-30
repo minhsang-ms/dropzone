@@ -136,11 +136,12 @@ void AEnemyCharacter::Tick(float DeltaTime)
 				bHasLootedWeapon = true;
 				BotAmmo = FMath::Min(BotAmmo + 60, 240);
 				BotWeaponDamage = 12;
+				UE_LOG(LogTemp, Display, TEXT("[BOT_LOOT] %s picked GUN, ammo=%d damage=%d"), *GetName(), BotAmmo, BotWeaponDamage);
 			}
-			else if (Loot->ActorHasTag(TEXT("Loot_Ammo"))) BotAmmo = FMath::Min(BotAmmo + 60, 240);
-			else if (Loot->ActorHasTag(TEXT("Loot_Med"))) BotMedKits = FMath::Min(BotMedKits + 1, 5);
-			else if (Loot->ActorHasTag(TEXT("Loot_Armor"))) { bBotArmor = true; bBotHelmet = true; }
-			else if (Loot->ActorHasTag(TEXT("Loot_Attachment"))) BotAttachments = FMath::Min(BotAttachments + 1, 5);
+			else if (Loot->ActorHasTag(TEXT("Loot_Ammo"))) { BotAmmo = FMath::Min(BotAmmo + 60, 240); UE_LOG(LogTemp, Display, TEXT("[BOT_LOOT] %s picked AMMO, ammo=%d"), *GetName(), BotAmmo); }
+			else if (Loot->ActorHasTag(TEXT("Loot_Med"))) { BotMedKits = FMath::Min(BotMedKits + 1, 5); UE_LOG(LogTemp, Display, TEXT("[BOT_LOOT] %s picked MEDKIT, count=%d"), *GetName(), BotMedKits); }
+			else if (Loot->ActorHasTag(TEXT("Loot_Armor"))) { bBotArmor = true; bBotHelmet = true; UE_LOG(LogTemp, Display, TEXT("[BOT_LOOT] %s picked ARMOR and HELMET"), *GetName()); }
+			else if (Loot->ActorHasTag(TEXT("Loot_Attachment"))) { BotAttachments = FMath::Min(BotAttachments + 1, 5); UE_LOG(LogTemp, Display, TEXT("[BOT_LOOT] %s picked ATTACHMENT, count=%d"), *GetName(), BotAttachments); }
 			Loot->Destroy();
 			break;
 		}

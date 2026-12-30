@@ -986,6 +986,20 @@ void ABoomerShooterCharacter::Landed(const FHitResult& Hit)
 		{
 			CharacterMovement->GravityScale = 1.0f;
 			CharacterMovement->AirControl = 0.35f;
+			CharacterMovement->StopMovementImmediately();
+		}
+		// Reset the FPP camera after the drop phase. During parachuting the
+		// camera can inherit the falling rotation and bob offset, leaving the
+		// view pointed at the ground after landing.
+		CameraRelativeLocation = FVector(-10.0f, 0.0f, 60.0f);
+		FirstPersonCameraComponent->SetRelativeLocation(CameraRelativeLocation);
+		FirstPersonCameraComponent->SetRelativeRotation(FRotator::ZeroRotator);
+		if (Controller)
+		{
+			FRotator ControlRotation = Controller->GetControlRotation();
+			ControlRotation.Roll = 0.0f;
+			ControlRotation.Pitch = FMath::ClampAngle(ControlRotation.Pitch, -80.0f, 80.0f);
+			Controller->SetControlRotation(ControlRotation);
 		}
 		UE_LOG(LogTemp, Display, TEXT("Player landed and can now loot"));
 	}

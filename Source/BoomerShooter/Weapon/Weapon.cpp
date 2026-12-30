@@ -255,6 +255,7 @@ void AWeapon::Fire()
 					}
 					float& HealthValue = GVehicleHealth.FindOrAdd(ActorHit, 100.0f);
 					HealthValue -= static_cast<float>(BulletDamage);
+					UE_LOG(LogTemp, Display, TEXT("[VEHICLE_DAMAGE] %s health=%.0f hit=%d"), *ActorHit->GetName(), FMath::Max(0.0f, HealthValue), BulletDamage);
 					if (GEngine)
 					{
 						GEngine->AddOnScreenDebugMessage(81, 1.0f, FColor::Orange,
@@ -263,6 +264,7 @@ void AWeapon::Fire()
 					if (HealthValue <= 0.0f)
 					{
 						ActorHit->Tags.AddUnique(TEXT("Vehicle_Destroyed"));
+						UE_LOG(LogTemp, Warning, TEXT("[VEHICLE_DESTROYED] %s destroyed by weapon fire"), *ActorHit->GetName());
 						if (UPrimitiveComponent* VehicleBody = Cast<UPrimitiveComponent>(ActorHit->GetRootComponent()))
 						{
 							VehicleBody->SetSimulatePhysics(true);
