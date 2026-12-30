@@ -62,7 +62,8 @@ ABoomerShooterCharacter::ABoomerShooterCharacter()
 	ThirdPersonSpringArm = CreateDefaultSubobject<USpringArmComponent>(TEXT("ThirdPersonSpringArm"));
 	ThirdPersonSpringArm->SetupAttachment(GetCapsuleComponent());
 	ThirdPersonSpringArm->TargetArmLength = 420.0f;
-	ThirdPersonSpringArm->SocketOffset = FVector(0.0f, 0.0f, 80.0f);
+	ThirdPersonSpringArm->SocketOffset = FVector(0.0f, 0.0f, 35.0f);
+	ThirdPersonSpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 70.0f));
 	ThirdPersonSpringArm->bUsePawnControlRotation = false;
 	ThirdPersonSpringArm->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
 	ThirdPersonSpringArm->bDoCollisionTest = true;
@@ -485,6 +486,14 @@ void ABoomerShooterCharacter::SetThirdPerson(bool bEnable)
 		// Keep the TPP camera at a stable distance when the player is near roofs
 		// and railings. The collision test was forcing the camera into the mesh.
 		ThirdPersonSpringArm->bDoCollisionTest = !bThirdPerson;
+		ThirdPersonSpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 70.0f));
+		ThirdPersonSpringArm->TargetArmLength = 360.0f;
+		ThirdPersonSpringArm->SocketOffset = FVector(0.0f, 0.0f, 35.0f);
+	}
+	if (IsValid(ThirdPersonCameraComponent))
+	{
+		ThirdPersonCameraComponent->SetRelativeLocation(FVector::ZeroVector);
+		ThirdPersonCameraComponent->SetRelativeRotation(FRotator::ZeroRotator);
 	}
 	// Keep the full character visible in TPP while hiding it from its own FPP view.
 	GetMesh()->SetOwnerNoSee(!bThirdPerson);
@@ -1132,6 +1141,12 @@ void ABoomerShooterCharacter::Tick(float DeltaTime)
 	// Camera roll and bobbing are only applied to FPP. The spring arm handles TPP.
 	if (bThirdPerson)
 	{
+		// Keep the camera behind the full body and follow the player's yaw.
+		if (IsValid(ThirdPersonSpringArm) && Controller)
+		{
+			const FRotator ControlRotation = Controller->GetControlRotation();
+			ThirdPersonSpringArm->SetWorldRotation(FRotator(0.0f, ControlRotation.Yaw, 0.0f));
+		}
 		return;
 	}
 
