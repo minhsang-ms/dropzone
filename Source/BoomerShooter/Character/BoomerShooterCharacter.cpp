@@ -65,7 +65,7 @@ ABoomerShooterCharacter::ABoomerShooterCharacter()
 	ThirdPersonSpringArm->SocketOffset = FVector(0.0f, 0.0f, 35.0f);
 	ThirdPersonSpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 70.0f));
 	ThirdPersonSpringArm->bUsePawnControlRotation = false;
-	ThirdPersonSpringArm->SetRelativeRotation(FRotator(0.0f, 0.0f, 0.0f));
+	ThirdPersonSpringArm->SetRelativeRotation(FRotator(-10.0f, 0.0f, 0.0f));
 	ThirdPersonSpringArm->bDoCollisionTest = true;
 
 	ThirdPersonCameraComponent = CreateDefaultSubobject<UCameraComponent>(TEXT("ThirdPersonCamera"));
@@ -489,6 +489,7 @@ void ABoomerShooterCharacter::SetThirdPerson(bool bEnable)
 		ThirdPersonSpringArm->SetRelativeLocation(FVector(0.0f, 0.0f, 70.0f));
 		ThirdPersonSpringArm->TargetArmLength = 360.0f;
 		ThirdPersonSpringArm->SocketOffset = FVector(0.0f, 0.0f, 35.0f);
+		ThirdPersonSpringArm->SetRelativeRotation(FRotator(-10.0f, 0.0f, 0.0f));
 	}
 	if (IsValid(ThirdPersonCameraComponent))
 	{
@@ -1011,6 +1012,7 @@ void ABoomerShooterCharacter::Landed(const FHitResult& Hit)
 			Controller->SetControlRotation(ControlRotation);
 			FirstPersonCameraComponent->SetWorldRotation(ControlRotation);
 		}
+		SetThirdPerson(true);
 		UE_LOG(LogTemp, Display, TEXT("Player landed and can now loot"));
 	}
 
