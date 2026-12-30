@@ -171,11 +171,6 @@ void AEnemySpawnerManager::TickSafeZone(float DeltaTime)
 		SafeZoneRadius = FMath::Max(900.0f, SafeZoneRadius - DeltaTime * 28.0f);
 	}
 
-	DrawDebugCircle(World, SafeZoneCenter + FVector(0.0f, 0.0f, 12.0f), SafeZoneRadius, 96, FColor(40, 170, 255), false, 0.1f, 0, 8.0f, FVector(1, 0, 0), FVector(0, 1, 0), false);
-	DrawDebugCylinder(World,
-		SafeZoneCenter + FVector(0.0f, 0.0f, 500.0f),
-		SafeZoneCenter - FVector(0.0f, 0.0f, 500.0f),
-		SafeZoneRadius, 96, FColor(40, 140, 255), false, 0.1f, 0, 5.0f);
 	if (GEngine && SafeZoneElapsed > 25.0f)
 	{
 		GEngine->AddOnScreenDebugMessage(97, 0.2f, FColor(80, 180, 255),
@@ -219,7 +214,6 @@ void AEnemySpawnerManager::MoveDropPlane(float DeltaTime)
 	if (World)
 	{
 		// The red ground line remains visible in the map camera as the aircraft route.
-		DrawDebugLine(World, FVector(-6200.0f, 850.0f, 90.0f), FVector(6200.0f, 850.0f, 90.0f), FColor::Red, false, 0.2f, 0, 12.0f);
 	}
 	if (DropPlaneActors.Num() == 0)
 	{

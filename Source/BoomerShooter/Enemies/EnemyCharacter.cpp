@@ -129,7 +129,9 @@ void AEnemyCharacter::Tick(float DeltaTime)
 	UGameplayStatics::GetAllActorsWithTag(World, TEXT("Loot"), NearbyLoot);
 	for (AActor* Loot : NearbyLoot)
 	{
-		if (IsValid(Loot) && FVector::Dist2D(GetActorLocation(), Loot->GetActorLocation()) < 130.0f)
+		// Let bots collect nearby physical loot reliably instead of walking past
+		// a gun marker because of a small collision radius.
+		if (IsValid(Loot) && FVector::Dist2D(GetActorLocation(), Loot->GetActorLocation()) < 500.0f)
 		{
 			if (Loot->ActorHasTag(TEXT("Loot_Gun")))
 			{
