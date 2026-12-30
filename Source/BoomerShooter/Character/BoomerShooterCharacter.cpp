@@ -996,10 +996,11 @@ void ABoomerShooterCharacter::Landed(const FHitResult& Hit)
 		FirstPersonCameraComponent->SetRelativeRotation(FRotator::ZeroRotator);
 		if (Controller)
 		{
-			FRotator ControlRotation = Controller->GetControlRotation();
-			ControlRotation.Roll = 0.0f;
-			ControlRotation.Pitch = FMath::ClampAngle(ControlRotation.Pitch, -80.0f, 80.0f);
+			// Always face horizontally on touchdown. Keeping the parachute pitch
+			// can leave the camera looking into the sky or a nearby surface.
+			FRotator ControlRotation(0.0f, GetActorRotation().Yaw, 0.0f);
 			Controller->SetControlRotation(ControlRotation);
+			FirstPersonCameraComponent->SetWorldRotation(ControlRotation);
 		}
 		UE_LOG(LogTemp, Display, TEXT("Player landed and can now loot"));
 	}
