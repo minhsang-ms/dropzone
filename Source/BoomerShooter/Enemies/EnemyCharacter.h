@@ -44,7 +44,9 @@ class BOOMERSHOOTER_API AEnemyCharacter : public ACharacter
 
 	// User properties
 	UPROPERTY(EditDefaultsOnly, Category = Stats)
-	int StartingHealth = 0;
+	// Native fallback bots must start alive when the optional Blueprint class
+	// is unavailable in a cooked build.
+	int StartingHealth = 100;
 
 	UPROPERTY(EditDefaultsOnly, Category = Stats)
 	int PlayerScoreIncreaseOnKilled = 0;
