@@ -984,6 +984,11 @@ void ABoomerShooterCharacter::Landed(const FHitResult& Hit)
 	CanDash = true;
 	if (bInDropPhase)
 	{
+		if (GetActorLocation().Z < 100.0f)
+		{
+			SetActorLocation(GetActorLocation() + FVector(0.0f, 0.0f, 120.0f), false, nullptr, ETeleportType::TeleportPhysics);
+			UE_LOG(LogTemp, Warning, TEXT("Landing correction raised player above floor"));
+		}
 		bInDropPhase = false;
 		bOnDropPlane = false;
 		if (IsValid(ParachuteCanopy))

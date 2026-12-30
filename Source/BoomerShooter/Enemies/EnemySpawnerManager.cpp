@@ -83,9 +83,16 @@ void AEnemySpawnerManager::SpawnDropZonePopulation()
 		const float Radius = FMath::FRandRange(1000.0f, 4200.0f);
 		const FVector SpawnLocation(SafeZoneCenter.X + FMath::Cos(Angle) * Radius,
 			SafeZoneCenter.Y + FMath::Sin(Angle) * Radius,
-			2600.0f + FMath::FRandRange(-120.0f, 120.0f));
+			320.0f + FMath::FRandRange(-20.0f, 20.0f));
 		const FRotator SpawnRotation(0.0f, FMath::RadiansToDegrees(Angle), 0.0f);
 		AActor* Spawned = UAIBlueprintHelperLibrary::SpawnAIFromClass(World, BotClass, nullptr, SpawnLocation, SpawnRotation, true, nullptr);
+		if (!Spawned)
+		{
+			FActorSpawnParameters SpawnParams;
+			SpawnParams.SpawnCollisionHandlingOverride = ESpawnActorCollisionHandlingMethod::AdjustIfPossibleButAlwaysSpawn;
+			Spawned = World->SpawnActor<AEnemyCharacter>(BotClass, SpawnLocation, SpawnRotation, SpawnParams);
+			UE_LOG(LogTemp, Warning, TEXT("[BOT_SPAWN] AI helper failed, spawned native fallback at %s"), *SpawnLocation.ToCompactString());
+		}
 		if (AEnemyCharacter* Bot = Cast<AEnemyCharacter>(Spawned))
 		{
 			Bot->GetCharacterMovement()->GravityScale = 1.0f;
@@ -109,7 +116,9 @@ void AEnemySpawnerManager::Tick(float DeltaTime)
 			GEngine->AddOnScreenDebugMessage(98, 0.2f, FColor::White,
 				FString::Printf(TEXT("SURVIVORS  %d BOTS"), CurrentWaveCharacters.Num()));
 		}
-		if (CurrentWaveCharacters.Num() == 0)
+		// Give the population time to spawn and land. An empty list during this
+		// window used to end the match before the first frame of gameplay.
+		if (CurrentWaveCharacters.Num() == 0 && SafeZoneElapsed > 15.0f)
 		{
 			bMatchComplete = true;
 			if (GEngine)
